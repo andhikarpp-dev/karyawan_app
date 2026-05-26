@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: leave-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal/karyawan
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: gajah
+    ports:
+      - "8030:8030"
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
